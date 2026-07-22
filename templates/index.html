@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2e7d32;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 5px #2e7d32;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1b5e20;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            text-align: center;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌾 Crop Recommendation System</h2>
+
+    <form action="/predict" method="post">
+        <label>Nitrogen</label>
+        <input type="text" name="N" required>
+
+        <label>Phosphorus</label>
+        <input type="text" name="P" required>
+
+        <label>Potassium</label>
+        <input type="text" name="K" required>
+
+        <label>Temperature</label>
+        <input type="text" name="temperature" required>
+
+        <label>Humidity</label>
+        <input type="text" name="humidity" required>
+
+        <label>pH</label>
+        <input type="text" name="ph" required>
+
+        <label>Rainfall</label>
+        <input type="text" name="rainfall" required>
+
+        <input type="submit" value="Predict Crop">
+    </form>
+
+    {% if result %}
+        <div class="result">
+            ✅ Recommended Crop: {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
