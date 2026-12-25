@@ -2,6 +2,10 @@
 
 This is a machine learning-based web application that predicts the most suitable crop to cultivate based on soil and environmental parameters. It utilizes a Support Vector Machine (SVM) model to provide recommendations.
 
+## Live Demo
+
+[Try the Crop Recommender](https://crop-recommender-r5ag.onrender.com)
+
 ## Features
 
 - **Crop Prediction**: Predicts from a list of 22 different crops including Apple, Banana, Coffee, Cotton, Rice, Maize, etc.
